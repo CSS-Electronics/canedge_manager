@@ -22,8 +22,9 @@ def config_func(tools: CANedgeTools, index: int, device_type: CANedgeType, devic
     #       Internal heartbeat can optionally be routed to physical CAN-bus. Routing is NOT enabled in this example.
 
     # From can_internal, remove "AllStandardID" and "AllExtendedID" filters (replaced by dedicated signal filters)
+    # The filter name is optional, so filters without a name are kept as they are
     for config_old_internal_signal in config_old["can_internal"]["filter"]["id"][:]:
-        if config_old_internal_signal["name"] in ["AllStandardID", "AllExtendedID"]:
+        if config_old_internal_signal.get("name") in ["AllStandardID", "AllExtendedID"]:
             config_old["can_internal"]["filter"]["id"].remove(config_old_internal_signal)
 
     # Add the new dedicated internal signal filters (taken from the new default config)
@@ -57,7 +58,7 @@ def config_func(tools: CANedgeTools, index: int, device_type: CANedgeType, devic
         # If the dedicated heartbeat-signal was enabled, enable the corresponding internal heartbeat signal
         if heartbeat_enabled is True:
             for internal_signal in config_old["can_internal"]["filter"]["id"]:
-                if internal_signal["name"] == "Heartbeat":
+                if internal_signal.get("name") == "Heartbeat":
                     internal_signal["state"] = 1
 
     # Return updated config

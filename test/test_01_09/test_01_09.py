@@ -63,6 +63,24 @@ class Test_01_09(TestMigrate):
              "test_01_09/ce1-01.09-heartbeat-enabled.json",
              "config.config_func_01_08_XX_01_09_XX"
              ),
+            # CANedge 2
+            # Internal filter without a name (the name is optional). Kept as it is
+            (CANedgeType.CANEDGE2,
+             "fw/ce2-01.08.01.zip",
+             "fw/ce2-01.09.01.zip",
+             "test_01_09/ce2-01.08-unnamed-filter.json",
+             "test_01_09/ce2-01.09-unnamed-filter.json",
+             "config.config_func_01_08_XX_01_09_XX"
+             ),
+            # CANedge 1
+            # Heartbeat enabled + internal filter without a name
+            (CANedgeType.CANEDGE1,
+             "fw/ce1-01.08.01.zip",
+             "fw/ce1-01.09.01.zip",
+             "test_01_09/ce1-01.08-heartbeat-enabled-unnamed-filter.json",
+             "test_01_09/ce1-01.09-heartbeat-enabled-unnamed-filter.json",
+             "config.config_func_01_08_XX_01_09_XX"
+             ),
         ])
     def test_cfg(self, s3_client, type, fw_pack_pre, fw_pack_post, cfg_pre, cfg_post, cfg_func_name, bucket_name, tmpdir):
         self.main(s3_client, type, fw_pack_pre, fw_pack_post, cfg_pre, cfg_post, cfg_func_name, bucket_name, tmpdir)

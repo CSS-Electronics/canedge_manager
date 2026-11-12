@@ -47,10 +47,10 @@ def config_func(tools, index, device_type, device_id, config_old: {}, config_new
         config_new[can_x]["control"] = control_signal_new_default(channel=i+1)
 
         # The default "allow all" filters changed from using mask to range
-        # Only migrate if default filters used in "old" config
+        # Only migrate if default filters used in "old" config (the filter name is optional, so it may be missing)
         if len(config_new[can_x]["filter"]["id"]) == 2:
-            if config_new[can_x]["filter"]["id"][0]["name"] == f"Ch{i+1}AllStandard" and \
-               config_new[can_x]["filter"]["id"][1]["name"] == f"Ch{i+1}AllExtended":
+            if config_new[can_x]["filter"]["id"][0].get("name") == f"Ch{i+1}AllStandard" and \
+               config_new[can_x]["filter"]["id"][1].get("name") == f"Ch{i+1}AllExtended":
                 config_new[can_x]["filter"]["id"] = can_filter_id_new_default()
 
     # LIN sections, no changes

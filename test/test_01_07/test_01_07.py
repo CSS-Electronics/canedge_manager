@@ -49,6 +49,17 @@ class Test_01_07(TestMigrate):
                 "test_01_07/ce2_01.07_3.json",
                 "config.config_func_01_06_XX_01_07_XX"
             ),
+            # CANedge 2
+            # Default CAN filters without a name (the name is optional). Not recognised as the default filters,
+            # so they are kept as they are
+            (
+                CANedgeType.CANEDGE2,
+                "fw/ce2-01.06.02.zip",
+                "fw/ce2-01.07.01.zip",
+                "test_01_07/ce2_01.06_4.json",
+                "test_01_07/ce2_01.07_4.json",
+                "config.config_func_01_06_XX_01_07_XX"
+            ),
         ])
     def test_cfg(self, s3_client, type, fw_pack_pre, fw_pack_post, cfg_pre, cfg_post, cfg_func_name, bucket_name, tmpdir):
         self.main(s3_client, type, fw_pack_pre, fw_pack_post, cfg_pre, cfg_post, cfg_func_name, bucket_name, tmpdir)
